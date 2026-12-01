@@ -18,16 +18,18 @@ const BGM=(()=>{
  const byRule=n=>{
   if(/^cg_mv_(ch\d\d)/.test(n))return 'song_'+n.match(/^cg_mv_(ch\d\d)/)[1];
   if(n==='cg_yunseul_recording')return 'song_ch09';
-  if(n==='cg_ep_release'||n==='cg_ep_all')return 'bgm_ending';
+  if(n==='cg_ep_release'||n==='cg_ep_all'||/^cg_end_harem/.test(n))return 'bgm_ending';
   if(n==='cg_ep_jealous')return 'bgm_jealous';
   if(n==='cg_end_orpheia')return 'song_end_orpheia';
   if(n==='cg_end_fail')return 'song_end_fail';
+  if(n==='cg_end_muk')return 'song_end_muk';
+  if(/^cg_end_/.test(n)&&!/_h\d+$/.test(n))return 'song_end_hero';
   // 2026.11 새 장면 곡
   if(/^cg_sp_aunt/.test(n))return 'bgm_babies';
   if(/^cg_sp_el_(door|confess)/.test(n))return 'bgm_romance';   // 엘리 외전: 밤 복도·방문 앞은 설렘, 나머지는 집 곡
   if(/^cg_sp_el_/.test(n))return 'bgm_family';
-  if(/^cg_sp_ex_battle/.test(n))return 'bgm_exorcist';
-  if(/^cg_sp_ex_(ghost|dawn)|^cg_after_husband|^cg_ch23_saebyeok_(despair|kneel|rain_door|h\d)|^cg_sp0[356]_saebyeok_h|^cg_(ch10|ch14|ch15|sp05|sp06|end)_goyo_(haunt|float|h\d)|^cg_ch14_goyo$/.test(n))return 'bgm_horror';
+  if(/^cg_sp_ex_(battle|hit\d)/.test(n))return 'bgm_exorcist';
+  if(/^cg_sp_ex_(house|ghost|dawn)|^cg_after_husband|^cg_ch23_(saebyeok_(despair|kneel|rain_door|h\d)|sangcheol_tears)|^cg_sp0[356]_saebyeok_h|^cg_(ch10|ch14|ch15|sp05|sp06|end)_goyo_(haunt|float|h\d)|^cg_ch14_(goyo|celeste_meet)$/.test(n))return 'bgm_horror';
   if(/^cg_ep_sayeon_|^cg_ch06_sayeon_archive/.test(n))return 'bgm_sayeon';
   if(/^cg_ep_muk_|^cg_end_muk_h|^cg_muk_/.test(n))return 'bgm_muk';
   if(/^cg_ch12_choa_h|^cg_sp0[56]_choa_h|^cg_ch0[478]_(hideout|seori|danbi)$|^cg_ch12_(byeokseo|choa_meet)$|^cg_ch22_suspect$/.test(n))return 'bgm_tension';
