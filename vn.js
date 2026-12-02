@@ -177,8 +177,8 @@ function step(){
    case 'board':{const ids=op.arg.trim().split(/\s+/);if(ids.every(id=>(S.boardShown||[]).includes(id))){S.pc++;break;}return board(ids);}
    case 'sd':sdPop(op.arg.trim());S.pc++;break;
    case 'photo':S.photo=op.arg.trim()==='off'?null:op.arg.trim();if(S.photo&&Object.keys(S.chars).length>=3)for(const k of Object.keys(S.chars))if(S.chars[k].auto)delete S.chars[k];S.pc++;paint();break;
-   case 'bg':BGM.chapter=S.ch;for(const k of Object.keys(S.chars))if(S.chars[k].auto)delete S.chars[k];S.photo=null;{const [a,b]=op.arg.split('|').map(x=>x.trim());S.bg=bgFile(a);S.bgAlt=b?bgFile(b):null;S.mood=[];S.cutin=null;if(!shortCut(a))BGM.scene(a);}S.pc++;paint();break;
-   case 'bgm':BGM.chapter=S.ch;if(op.arg==='auto')BGM.scene(S.bg);else BGM.play(op.arg==='off'?'':op.arg);S.pc++;break;
+   case 'bg':BGM.chapter=S.ch;for(const k of Object.keys(S.chars))if(S.chars[k].auto)delete S.chars[k];S.photo=null;{const [a,b]=op.arg.split('|').map(x=>x.trim());S.bg=bgFile(a);S.bgAlt=b?bgFile(b):null;S.mood=[];S.cutin=null;if(!shortCut(a)&&!/^cg_ev_/.test(a)&&a!=='bg_black'){S.bgmBg=a;S.bgm=null;BGM.scene(a);}}S.pc++;paint();break;
+   case 'bgm':BGM.chapter=S.ch;if(op.arg==='auto'){S.bgm=null;BGM.scene(S.bgmBg||S.bg);}else{S.bgm=op.arg==='off'?'':op.arg;BGM.play(S.bgm);}S.pc++;break;
    case 'show':{for(const k of Object.keys(S.chars))if(S.chars[k].auto&&k!==op.who&&(S.chars[k].pos===op.pos||Object.keys(S.chars).filter(x=>x!==op.who).length>=3))delete S.chars[k];
     const was=S.chars[op.who];const [c0,e0]=op.expr.includes('+')?op.expr.split('+'):[null,op.expr];S.chars[op.who]={expr:c0?e0:op.expr,pos:op.pos,home:op.pos,costume:c0&&COSTUME[op.who]?.has(c0)?c0:COSTUME[op.who]?.has(op.expr)?op.expr:was?.costume};fixSlots(op.who);if(!was)pendingFx[op.who]='enter';else if(was.expr!==op.expr&&EXPR_FX[op.expr])pendingFx[op.who]=EXPR_FX[op.expr];S.pc++;paint();break;}
    case 'phone':S.phone=op.arg!=='off';if(S.phone)SFX.play('phone');if(S.phone&&S.chars.orpheia)pendingFx.orpheia='enter';S.pc++;paint();break;
@@ -461,7 +461,7 @@ function quiz(arg,noPre){
  if(S.battle)battleHud();
  Quiz.run(arg,{host:$('#vn'),bgm:S.battle?(S.battle.serious?'bgm_tragic':S.battle.who==='sayeon'?'bgm_sayeon':'bgm_challenge'):null,onAnswer:S.battle?battleHit:null,onDone:R=>{
   S.flags.quizFirst=R.first;S.flags.quizTotal=R.total;S.flags.quizAll=(S.flags.quizAll||0)+R.first;S.flags.quizAllTotal=(S.flags.quizAllTotal||0)+R.total;S.flags.quizRate=S.flags.quizAllTotal?Math.round(100*S.flags.quizAll/S.flags.quizAllTotal):0;
-  $('#vnBattleHud')?.remove();busy=false;BGM.scene(S.bg);S.pc++;step();
+  $('#vnBattleHud')?.remove();busy=false;BGM.chapter=S.ch;if(S.bgm!=null)BGM.play(S.bgm);else BGM.scene(S.bgmBg||S.bg);S.pc++;step();
  }});
 }
 
@@ -622,7 +622,7 @@ function snapshot(label){return {state:JSON.parse(JSON.stringify(S)),log:log.sli
 function autosave(label){if(!S)return;meta.saves.auto=snapshot(label);persist();}
 function saveTo(slot){if(!S||!S.line){toast('대사가 보일 때 저장할 수 있어요.');return;}meta.saves[slot]=snapshot();persist();SFX.play('save');toast('퀵 세이브 완료');}
 function loadFrom(slot){const s=meta.saves[slot];if(!s||!byId[s.state.ch]){toast('불러올 기록이 없어요.');return;}
- Quiz.close();S=JSON.parse(JSON.stringify(s.state));log=s.log||[];BGM.scene(S.bg);busy=false;skip=false;auto=false;setHidden(false);closeDialogs();shell();
+ Quiz.close();S=JSON.parse(JSON.stringify(s.state));log=s.log||[];BGM.chapter=S.ch;if(S.bgm!=null)BGM.play(S.bgm);else BGM.scene(S.bgmBg||S.bg);busy=false;skip=false;auto=false;setHidden(false);closeDialogs();shell();
  const line=S.line;S.line=null;paint();if(line){S.line=line;paint();type();}else step();}
 function latest(){return Object.entries(meta.saves).sort((a,b)=>b[1].time-a[1].time)[0]?.[0];}
 function openLog(){if(!S)return;const d=$('#vnLog');d.innerHTML=`<div class="dialog-header"><div><small>BACKLOG</small><h2>지난 대사</h2></div><button class="quiet" data-close>닫기 ×</button></div><div class="vn-log">${log.map(l=>`<p>${l.who?`<b>${esc(l.who)}</b>`:''}${esc(l.text)}</p>`).join('')||'<p>아직 기록이 없어요.</p>'}</div>`;d.querySelector('[data-close]').onclick=()=>d.close();d.showModal();const box=d.querySelector('.vn-log');box.scrollTop=box.scrollHeight;}
