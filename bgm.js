@@ -26,8 +26,14 @@ const BGM=(()=>{
   if(/^cg_end_/.test(n)&&!/_h\d+$/.test(n))return 'song_end_hero';
   // 2026.11 새 장면 곡
   if(/^cg_sp_aunt/.test(n))return 'bgm_babies';
+  if(/^cg_sp_el_(catfight|table_slam)/.test(n))return 'bgm_jealous';
+  if(n==='cg_sp_el_ambush')return 'bgm_tension';
   if(/^cg_sp_el_(door|confess)/.test(n))return 'bgm_romance';   // 엘리 외전: 밤 복도·방문 앞은 설렘, 나머지는 집 곡
   if(/^cg_sp_el_/.test(n))return 'bgm_family';
+  if(n==='cg_sp_ym_tteok')return 'bgm_yunseul';
+  if(/^cg_sp_ym_(karaoke|bed)$/.test(n))return 'bgm_romance';
+  if(n==='cg_sp_ym_diary')return 'bgm_orpheia';
+  if(n==='cg_sp_ym_meltdown')return 'bgm_comedy';
   if(/^cg_sp_ex_(battle|hit\d)/.test(n))return 'bgm_exorcist';
   if(/^cg_sp_ex_(ghost|dawn)|^cg_after_husband|^cg_ch23_(saebyeok_(despair|kneel|rain_door|h\d)|sangcheol_tears)|^cg_sp0[356]_saebyeok_h|^cg_(ch10|ch14|ch15|sp05|sp06|end)_goyo_(haunt|float|h\d)|^cg_ch14_celeste_meet$/.test(n))return 'bgm_horror';
   if(/^cg_ep_sayeon_|^cg_ch06_sayeon_archive/.test(n))return 'bgm_sayeon';

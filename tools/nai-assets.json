@@ -10717,6 +10717,240 @@
           "prompt": "1girl, petite, flat chest, black hair, long hair, grey eyes, pale skin, -3::mature female, huge breasts, large breasts, medium breasts, curvy, tall female::, completely shredded underwear made of thin exam paper strips and black ink ribbons falling away in tiny scraps, nude, exposed petite flat chest and pink nipples, sitting on ground covering chest and groin with hands, teary eyes, full-face blush, defeated expression"
         }
       ]
+    },
+    {
+      "id": "cg_sp_el_catfight",
+      "size": "bg",
+      "seed": 1442958523,
+      "effort": "high",
+      "steps": 23,
+      "rating": "sensitive",
+      "prompt": "4girls, indoors, spacious korean modern living room, chaotic pajama catfight over a paper wall calendar, flying pillows and feathers, dynamic slapstick comedy, scattered snacks on wooden floor, morning sunlight",
+      "chars": [
+        {
+          "cast": "noeul",
+          "at": "A3",
+          "prompt": "tiger tail raised, loose silk camisole nightgown, grabbing opponent collar, snarling angrily, cleavage, blushing"
+        },
+        {
+          "cast": "celeste",
+          "at": "B3",
+          "prompt": "black lace negligee nightgown, grabbing opponent shoulder, glaring fiercely, aristocratic pride, cleavage"
+        },
+        {
+          "cast": "ellie",
+          "at": "C4",
+          "prompt": "hair down, soft pink lace nightgown, holding a crumpled paper calendar with both hands, shocked expression, open mouth, sweatdrop"
+        },
+        {
+          "cast": "hwaseon",
+          "at": "E3",
+          "prompt": "peach satin slip nightgown with one shoulder strap slipping off shoulder, bound lightly by red rope, swinging a pillow, playful panic"
+        }
+      ]
+    },
+    {
+      "id": "cg_sp_el_table_slam",
+      "size": "bg",
+      "seed": 867669516,
+      "effort": "high",
+      "steps": 23,
+      "rating": "sfw",
+      "prompt": "4girls, indoors, korean living room, dramatic low angle, slamming both hands on low wooden table, teacup and traditional sweets flying into the air, shockwave lines, comedic reversal",
+      "chars": [
+        {
+          "cast": "ellie",
+          "at": "C3",
+          "prompt": "hair down, soft pink lace nightgown with cardigan, slamming both hands down on low wooden table, fierce determined expression, shouting, holding red marker pen, blushing"
+        },
+        {
+          "cast": "noeul",
+          "at": "A3",
+          "prompt": "silk pajama top, flattened ears, startled expression, leaning back in shock"
+        },
+        {
+          "cast": "celeste",
+          "at": "B3",
+          "prompt": "dark loungewear robe, wide eyes, startled expression, covering mouth with lace handkerchief"
+        },
+        {
+          "cast": "dallae",
+          "at": "E3",
+          "prompt": "comfortable cotton home shirt, dropping wooden ledger tablets in shock, nervous sweat"
+        }
+      ]
+    },
+    {
+      "id": "cg_sp_el_ambush",
+      "size": "bg",
+      "seed": 1155196620,
+      "effort": "high",
+      "steps": 23,
+      "rating": "sfw",
+      "prompt": "4girls, indoors, dim house hallway at night outside wooden bedroom door, warm doorway light, comedic corridor defense, blocking sneaky intruders with a pillow",
+      "chars": [
+        {
+          "cast": "ellie",
+          "at": "B3",
+          "prompt": "hair down, modest white and pink western nightgown, standing in front of wooden bedroom door, swinging a floral pillow like a shield, angry blushing face, thick book tucked under arm"
+        },
+        {
+          "cast": "hwaseon",
+          "at": "D3",
+          "prompt": "silk pajama set, holding a wooden tray with herbal tea cup, caught red-handed, flustered nervous smile"
+        },
+        {
+          "cast": "haneui",
+          "at": "E3",
+          "prompt": "pale silk nightgown, holding a hairpin near door handle, playful surprised expression, covering mouth with sleeve"
+        },
+        {
+          "cast": "ullim",
+          "at": "C1",
+          "prompt": "floating upside down near hallway ceiling, jade satin loungewear, surprised expression"
+        }
+      ]
+    },
+    {
+      "id": "cg_sp_el_victory",
+      "size": "bg",
+      "seed": 1894284324,
+      "effort": "high",
+      "steps": 23,
+      "rating": "sfw",
+      "prompt": "4girls, indoors, bright modern home kitchen in the morning, comedic contrast between glowing happy cook in foreground and exhausted jealous women at dining table in background",
+      "chars": [
+        {
+          "cast": "ellie",
+          "at": "B3",
+          "prompt": "hair down, frilly white apron over soft pink home dress, glowing radiant happy smile, humming, pouring golden honey syrup onto stack of butter pancakes"
+        },
+        {
+          "cast": "noeul",
+          "at": "D3",
+          "prompt": "sitting at kitchen table in pajamas, bags under eyes, glaring jealously while stabbing sausage with fork"
+        },
+        {
+          "cast": "celeste",
+          "at": "E3",
+          "prompt": "sitting at kitchen table in dark loungewear, bags under eyes, biting straw of tomato juice glass in envy"
+        },
+        {
+          "cast": "hwaseon",
+          "at": "C3",
+          "prompt": "slumped over kitchen table in pajamas, bags under eyes, envious pout, chin on hands"
+        }
+      ]
+    },
+    {
+      "id": "cg_sp_ym_tteok",
+      "size": "bg",
+      "seed": 448421768,
+      "effort": "high",
+      "steps": 23,
+      "rating": "sfw",
+      "prompt": "2girls, yuri, indoors, cozy Korean snack restaurant booth by sunny window, steaming pan of spicy red tteokbokki with melted cheese on table, peach juice carton, heart-fluttering romantic comedy moment",
+      "chars": [
+        {
+          "cast": "yunseul",
+          "outfit": "default",
+          "at": "B3",
+          "prompt": "leaning forward across table, gently wiping red sauce from corner of other girl lips with thumb, warm affectionate smile, soft blush"
+        },
+        {
+          "cast": "hyejin",
+          "outfit": "default",
+          "at": "D3",
+          "prompt": "holding chopsticks frozen mid-air, blushing furiously to ears, wide eyes fixed on her, flustered expression"
+        }
+      ]
+    },
+    {
+      "id": "cg_sp_ym_karaoke",
+      "size": "bg",
+      "seed": 85826218,
+      "effort": "high",
+      "steps": 23,
+      "rating": "sfw",
+      "prompt": "2girls, yuri, indoors, tiny neon-lit coin karaoke booth, colorful mirrorball lights, sitting pressed closely together on narrow velvet sofa, sharing one microphone with overlapping hands, faces inches apart, sweet romantic tension",
+      "chars": [
+        {
+          "cast": "yunseul",
+          "outfit": "default",
+          "prompt": "wrapping one arm around the other girl shoulder, holding microphone together, singing softly while gazing into her eyes, gentle blush, warm smile"
+        },
+        {
+          "cast": "hyejin",
+          "outfit": "default",
+          "prompt": "pressed closely beside her on narrow sofa, hands overlapping on shared microphone, deep blush, enchanted expression gazing up at her lips"
+        }
+      ]
+    },
+    {
+      "id": "cg_sp_ym_bed",
+      "size": "bg",
+      "seed": 1659700443,
+      "effort": "high",
+      "steps": 23,
+      "rating": "sensitive",
+      "prompt": "2girls, yuri, indoors, cozy pastel bedroom on a rainy evening, rain droplets on window, lying together on soft bedsheets, gentle embrace on bed, noses almost touching, about to kiss, warm intimate lighting",
+      "chars": [
+        {
+          "cast": "yunseul",
+          "prompt": "oversized pastel blue hoodie, black shorts, leaning tenderly over the other girl on bed, cupping her warm cheek with one hand, half-closed eyes, deep blush, affectionate gaze"
+        },
+        {
+          "cast": "hyejin",
+          "prompt": "wearing borrowed oversized pale pink dress shirt slipping off one bare shoulder, exposed collarbone, lying on bedsheets gripping front of blue hoodie with both hands, blushing deeply, parted lips, shy expectant eyes"
+        }
+      ]
+    },
+    {
+      "id": "cg_sp_ym_diary",
+      "size": "bg",
+      "seed": 1408627392,
+      "effort": "high",
+      "steps": 23,
+      "rating": "sfw",
+      "prompt": "1girl, 1boy, indoors, bedroom wooden floor in foreground with an open antique 1930s thread-bound diary and glowing golden brass shaman bells, translucent golden sepia memory apparition rising above the pages showing a rainy 1930s wooden shrine porch, nostalgic mystical lighting",
+      "chars": [
+        {
+          "cast": "myeongwol",
+          "outfit": "default",
+          "prompt": "translucent golden memory apparition, standing on rainy 1930s shrine porch, gentle wistful smile, extending hand with wrist bells toward hooded man"
+        },
+        {
+          "cast": "sangcheol",
+          "prompt": "translucent golden memory apparition, black hoodie, hood pulled low, eyes hidden in hood shadow, gently holding her hand under rainy shrine eaves",
+          "uc": "visible eyes"
+        }
+      ]
+    },
+    {
+      "id": "cg_sp_ym_meltdown",
+      "size": "bg",
+      "seed": 1158610237,
+      "effort": "high",
+      "steps": 23,
+      "rating": "sfw",
+      "prompt": "3girls, indoors, bedroom at night, glowing dual computer monitor displaying a holographic family tree diagram, comedic meltdown, shockwave lines, hilarious anime gag reaction, soul leaving mouth",
+      "chars": [
+        {
+          "cast": "yunseul",
+          "at": "A3",
+          "prompt": "oversized pastel blue hoodie, clutching head with both hands in utter disbelief, pale shocked face, screaming, comedic tears"
+        },
+        {
+          "cast": "orpheia",
+          "at": "C2",
+          "prompt": "appearing inside glowing computer monitor screen in white and navy frilly maid uniform, pointing cheerfully at holographic family tree chart, smug proud smile"
+        },
+        {
+          "cast": "hyejin",
+          "at": "E3",
+          "prompt": "borrowed oversized pale pink shirt, jaw dropped in total shock, blushing and pale, hands raised in panic, brass shaman bells flying"
+        }
+      ]
     }
   ],
   "batches": {
@@ -11137,6 +11371,17 @@
       "qs_f80",
       "qs_f166",
       "qs_f167"
+    ],
+    "sp_new_cgs": [
+      "cg_sp_el_catfight",
+      "cg_sp_el_table_slam",
+      "cg_sp_el_ambush",
+      "cg_sp_el_victory",
+      "cg_sp_ym_tteok",
+      "cg_sp_ym_karaoke",
+      "cg_sp_ym_bed",
+      "cg_sp_ym_diary",
+      "cg_sp_ym_meltdown"
     ]
   }
 }
