@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""story/*.js 의 `// [NAI_NSFW_CG: id] 설명` 마커 전체에서 NAI V5 Medium Effort 주문(tools/nai-assets.json 항목)을 생성한다.
+"""story/*.js 의 `// [NAI_NSFW_CG: id] 설명` 마커 전체에서 NAI V5 High Effort 2단 분리 주문(tools/nai-assets.json 항목)을 생성한다.
 
 개선 사항:
 1. 시대 배경 및 장소 불일치 해결:
@@ -9,17 +9,16 @@
      네거티브 프롬프트(PREMODERN_NEG)를 추가해 현대식 침실/욕실 오생성을 차단한다.
 2. 본문 서술과 체위(Pose)·상황 완벽 일치:
    - 각 CG ID별로 본문 지문과 마커 설명에 기술된 정확한 체위, 반착의/탈의 상태, 결박/수유/소품 연출을 1:1 매핑한다.
-3. 캐릭터 프로필 및 tools/nai-rules.json 규칙 준수:
-   - tools/nai-rules.json의 character_breast_map(5단계 가슴 크기), loli_characters(설아·울림·단비 전용),
-     tag_replacements, forbidden_patterns를 엄격히 적용하여 node tools/lint.js 검사를 통과한다.
-   - tools/nai-log.json의 캐릭터별 고유 외형(머리색, 눈동자 색, 헤어스타일)과 시대별 의상·고유 소품을 유지한다.
-4. NAI V5 Medium Effort(nai-diffusion-5-full-medium) 설정으로 Anlas 사용량을 절약한다.
+3. 캐릭터 프로필·2단 분리(base_caption / char_captions) 및 tools/nai-rules.json 규칙 준수:
+   - tools/nai-log.json의 고유 외형은 nai_batch.py가 캐릭터 칸에 자동 주입하므로 chars[].prompt에는 복식·표정·자세만 적는다.
+   - 유동적 수위 등급(rating: "nsfw")은 nai.py가 base_caption 선두에 자동 부착한다.
+4. NAI V5 High Effort(effort: "high", 23 steps) 설정을 기본으로 사용한다.
 """
 import json, re, glob, zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL = "nai-diffusion-5-full-medium"
+EFFORT = "high"
 LOOKS = json.loads((ROOT / "tools/nai-log.json").read_text(encoding="utf-8"))
 RULES = json.loads((ROOT / "tools/nai-rules.json").read_text(encoding="utf-8"))
 BMAP = RULES.get("character_breast_map", {})
@@ -1484,66 +1483,55 @@ for f in sorted(glob.glob(str(ROOT / "story/*.js"))):
                 raise SystemExit(f"MUK_SAYEON_SCENES 누락: {i}")
             env = ms["env"]
             if "sayeon_cloth" in ms:
-                common = f"2girls, nsfw, torn clothes, wardrobe malfunction, battle damage, exposed breasts, nipples, blush, sweat, {env}, no readable text"
+                common = f"2girls, torn clothes, wardrobe malfunction, battle damage, exposed breasts, nipples, blush, sweat, {env}"
                 chars = [
                     {
                         "cast": "muk",
-                        "prompt": sanitize_prompt(f"{base_char_looks('muk')}, {ms['muk_cloth']}", "muk"),
-                        "x": 0.38,
-                        "y": 0.55,
+                        "prompt": sanitize_prompt(ms["muk_cloth"], "muk"),
                     },
                     {
                         "cast": "sayeon",
-                        "prompt": sanitize_prompt(f"{base_char_looks('sayeon')}, {ms['sayeon_cloth']}", "sayeon"),
-                        "x": 0.65,
-                        "y": 0.5,
+                        "prompt": sanitize_prompt(ms["sayeon_cloth"], "sayeon"),
                     },
                 ]
             elif "sayeon_only" in ms:
-                common = f"1girl, solo, nsfw, nude, exposed breasts, nipples, blush, embarrassed, {env}, no readable text"
+                common = f"1girl, solo, nude, exposed breasts, nipples, blush, embarrassed, {env}"
                 chars = [
                     {
                         "cast": "sayeon",
-                        "prompt": sanitize_prompt(f"{base_char_looks('sayeon')}, {ms['sayeon_only']}", "sayeon"),
-                        "x": 0.5,
-                        "y": 0.5,
+                        "prompt": sanitize_prompt(ms["sayeon_only"], "sayeon"),
                     }
                 ]
             elif "muk_only" in ms:
-                common = f"1girl, solo, nsfw, nude, exposed breasts, nipples, pale skin, glowing light, {env}, no readable text"
+                common = f"1girl, solo, nude, exposed breasts, nipples, pale skin, glowing light, {env}"
                 chars = [
                     {
                         "cast": "muk",
-                        "prompt": sanitize_prompt(f"{base_char_looks('muk')}, {ms['muk_only']}", "muk"),
-                        "x": 0.5,
-                        "y": 0.5,
+                        "prompt": sanitize_prompt(ms["muk_only"], "muk"),
                     }
                 ]
             elif i.endswith("_d1"):
-                common = f"1girl, solo, nsfw, torn clothes, battle damage, wardrobe malfunction, cleavage, exposed breasts, thighs, blush, {env}, no readable text"
+                common = f"1girl, solo, torn clothes, battle damage, wardrobe malfunction, cleavage, exposed breasts, thighs, blush, {env}"
                 chars = [
                     {
                         "cast": "muk",
-                        "prompt": sanitize_prompt(f"{base_char_looks('muk')}, {ms['muk_cloth']}", "muk"),
-                        "x": 0.5,
-                        "y": 0.5,
+                        "prompt": sanitize_prompt(ms["muk_cloth"], "muk"),
                     }
                 ]
             else:
-                common = f"1girl, solo, nsfw, completely torn clothes, almost nude, nipples, battle damage, sitting on ground, blush, {env}, no readable text"
+                common = f"1girl, solo, completely torn clothes, almost nude, nipples, battle damage, sitting on ground, blush, {env}"
                 chars = [
                     {
                         "cast": "muk",
-                        "prompt": sanitize_prompt(f"{base_char_looks('muk')}, {ms['muk_cloth']}", "muk"),
-                        "x": 0.5,
-                        "y": 0.55,
+                        "prompt": sanitize_prompt(ms["muk_cloth"], "muk"),
                     }
                 ]
             items.append({
                 "id": i,
                 "size": "bg",
                 "seed": seed,
-                "model": MODEL,
+                "effort": EFFORT,
+                "rating": "nsfw",
                 "prompt": sanitize_prompt(common),
                 "chars": chars,
             })
@@ -1557,23 +1545,25 @@ for f in sorted(glob.glob(str(ROOT / "story/*.js"))):
         is_premodern = ov.get("premodern", False)
         pose_tags = ov["pose"]
         env_tags = ov["env"]
-        common = f"sex, hetero, 1girl, 1boy, nsfw, explicit, {pose_tags}, {env_tags}, no readable text"
+        common = f"sex, hetero, 1girl, 1boy, explicit, {pose_tags}, {env_tags}"
 
-        girl_prompt = sanitize_prompt(f"{base_char_looks(c)}, blush, sweat, {ov['girl']}", c)
-        boy_base = "1boy, faceless male, shaded face"
+        girl_prompt = sanitize_prompt(f"blush, sweat, {ov['girl']}", c)
+        boy_parts = []
         if "hood down" not in ov["boy"]:
-            boy_base += ", black hoodie, hood pulled low, eyes hidden in hood shadow"
-        boy_prompt = sanitize_prompt(f"{boy_base}, {ov['boy']}", "sangcheol")
+            boy_parts.append("black hoodie, hood pulled low, eyes hidden in hood shadow")
+        boy_parts.append(ov["boy"])
+        boy_prompt = sanitize_prompt(", ".join(boy_parts), "sangcheol")
 
         entry = {
             "id": i,
             "size": "bg",
             "seed": seed,
-            "model": MODEL,
+            "effort": EFFORT,
+            "rating": "nsfw",
             "prompt": sanitize_prompt(common),
             "chars": [
-                {"cast": c, "prompt": girl_prompt, "x": 0.44, "y": 0.5},
-                {"cast": "sangcheol", "prompt": boy_prompt, "uc": "visible eyes", "x": 0.56, "y": 0.5},
+                {"cast": c, "prompt": girl_prompt},
+                {"cast": "sangcheol", "prompt": boy_prompt, "uc": "visible eyes"},
             ],
         }
         if is_premodern:
